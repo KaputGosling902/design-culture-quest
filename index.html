@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Design Culture Quest: a small pixel platformer study guide for DSGN 1358 - Introduction to Design Culture."
+    />
+    <title>Design Culture Quest | DSGN 1358 Study Game</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=2" />
+  </head>
+  <body>
+    <main class="app">
+      <div class="game-frame">
+        <div class="viewport" id="viewport">
+          <canvas
+            id="game"
+            width="512"
+            height="288"
+            aria-label="Design Culture Quest game canvas"
+          ></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+
+          <!-- In-game HUD ------------------------------------------------- -->
+          <div id="hud" class="hud hidden" aria-live="off">
+            <div class="hud-group hud-left">
+              <div class="hearts" id="hud-hearts" aria-label="Health"></div>
+              <div class="hud-level" id="hud-level">The Quad</div>
+            </div>
+            <div class="hud-group hud-right">
+              <span class="hud-stat"
+                ><span class="hud-label">NOTES</span>
+                <span id="hud-notes">0/0</span></span
+              >
+              <span class="hud-stat"
+                ><span class="hud-label">GATES</span>
+                <span id="hud-gates">0/0</span></span
+              >
+              <button
+                id="btn-hud-pause"
+                class="icon-btn"
+                type="button"
+                aria-label="Pause game"
+              >
+                II
+              </button>
+            </div>
+          </div>
+
+          <div id="interact-hint" class="interact-hint hidden">
+            <kbd>E</kbd><span id="interact-text">Talk</span>
+          </div>
+
+          <!-- Title screen ------------------------------------------------- -->
+          <section id="screen-title" class="screen screen-title">
+            <div class="title-scene" aria-hidden="true">
+              <div class="scene-sun"></div>
+              <div class="scene-cloud cloud-a"></div>
+              <div class="scene-cloud cloud-b"></div>
+              <div class="scene-cloud cloud-c"></div>
+              <div class="scene-hill hill-far"></div>
+              <div class="scene-hill hill-mid"></div>
+              <div class="scene-ground"></div>
+              <div class="scene-tree tree-a"></div>
+              <div class="scene-tree tree-b"></div>
+            </div>
+            <div class="title-content">
+              <p class="eyebrow">University of Houston &middot; DSGN 1358</p>
+              <h1 class="logo" aria-label="Design Culture Quest">
+                <span class="logo-line">DESIGN</span>
+                <span class="logo-line logo-line-b">CULTURE</span>
+                <span class="logo-quest">QUEST</span>
+              </h1>
+              <p class="title-tagline">
+                A tiny platformer study guide. Explore design culture, collect
+                field notes, and clear every study terminal before the final.
+              </p>
+              <div class="title-actions">
+                <button id="btn-start" class="btn btn-primary btn-lg" type="button">
+                  Start Studying
+                </button>
+                <button id="btn-title-journal" class="btn btn-ghost" type="button">
+                  Field Notes
+                </button>
+              </div>
+              <p id="title-progress" class="title-progress"></p>
+              <ul class="title-controls" aria-label="Controls">
+                <li><kbd>&larr;</kbd><kbd>&rarr;</kbd> Move</li>
+                <li><kbd>Space</kbd> Jump</li>
+                <li><kbd>E</kbd> Interact</li>
+                <li><kbd>Esc</kbd> Pause</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- World map ---------------------------------------------------- -->
+          <section id="screen-map" class="screen screen-map hidden">
+            <div class="screen-card map-card">
+              <header class="screen-header map-header">
+                <div>
+                  <p class="eyebrow">World map</p>
+                  <h2>The Design Culture Atlas</h2>
+                  <p id="map-sub" class="muted"></p>
+                </div>
+                <div class="header-actions">
+                  <button id="btn-map-study" class="btn btn-ghost btn-sm" type="button">
+                    Study Hall
+                  </button>
+                  <button id="btn-map-journal" class="btn btn-ghost btn-sm" type="button">
+                    Field Notes
+                  </button>
+                  <button id="btn-map-title" class="btn btn-ghost btn-sm" type="button">
+                    Title
+                  </button>
+                  <button id="btn-reset" class="btn btn-danger-ghost btn-sm" type="button">
+                    Reset
+                  </button>
+                </div>
+              </header>
+
+              <div class="map-board-scroll">
+                <div id="map-board" class="map-board">
+                  <img
+                    class="map-art"
+                    src="assets/map/world-map.png?v=2"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <svg
+                    id="map-route"
+                    class="map-route"
+                    viewBox="0 0 1024 512"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M 160 430 C 200 400 235 360 290 310" />
+                    <path d="M 290 310 C 350 342 430 368 510 315" />
+                    <path d="M 510 315 C 575 330 645 290 715 250" />
+                    <path d="M 715 250 C 780 220 820 170 880 125" />
+                  </svg>
+                  <div id="map-nodes" class="map-nodes"></div>
+                  <div class="map-legend" aria-hidden="true">
+                    <span><i class="legend-pin is-open"></i>Open</span>
+                    <span><i class="legend-pin is-cleared"></i>Cleared</span>
+                    <span><i class="legend-pin is-locked"></i>Locked</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="map-selection" class="map-selection" aria-live="polite">
+                <div id="map-selection-thumb" class="selection-thumb" aria-hidden="true"></div>
+                <div class="selection-copy">
+                  <p id="map-selection-kicker" class="eyebrow">District 01</p>
+                  <h3 id="map-selection-title">The Quad</h3>
+                  <p id="map-selection-sub" class="muted"></p>
+                </div>
+                <div id="map-selection-progress" class="selection-progress"></div>
+                <button id="btn-map-enter" class="btn btn-primary" type="button">
+                  Enter district
+                </button>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Pause ------------------------------------------------------- -->
+          <section id="screen-pause" class="screen screen-pause hidden">
+            <div class="screen-card narrow">
+              <p class="eyebrow">Paused</p>
+              <h2 id="pause-level">The Quad</h2>
+              <p id="pause-sub" class="muted"></p>
+              <div class="menu-list">
+                <button id="btn-resume" class="btn btn-primary" type="button">
+                  Resume
+                </button>
+                <button id="btn-pause-journal" class="btn" type="button">
+                  Field Notes
+                </button>
+                <button id="btn-pause-restart" class="btn" type="button">
+                  Restart district
+                </button>
+                <button id="btn-pause-map" class="btn" type="button">
+                  World map
+                </button>
+                <button id="btn-pause-mute" class="btn" type="button">
+                  Sound: On
+                </button>
+              </div>
+              <p class="help-text"><kbd>Esc</kbd> to resume</p>
+            </div>
+          </section>
+
+          <!-- Journal ----------------------------------------------------- -->
+          <section id="screen-journal" class="screen screen-journal hidden">
+            <div class="screen-card wide">
+              <header class="screen-header">
+                <div>
+                  <p class="eyebrow">Study journal</p>
+                  <h2>Field Notes</h2>
+                  <p id="journal-sub" class="muted"></p>
+                </div>
+                <button id="btn-journal-back" class="btn btn-ghost btn-sm" type="button">
+                  Back
+                </button>
+              </header>
+
+              <div class="tabs" role="tablist" aria-label="Journal sections">
+                <button
+                  id="tab-notes"
+                  class="tab is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Field Notes
+                </button>
+                <button
+                  id="tab-quiz"
+                  class="tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Quiz Log
+                </button>
+              </div>
+
+              <div id="journal-notes" class="journal-content" role="tabpanel"></div>
+              <div id="journal-quiz" class="journal-content hidden" role="tabpanel"></div>
+            </div>
+          </section>
+
+          <!-- Study Hall --------------------------------------------------- -->
+          <section id="screen-study" class="screen screen-study hidden">
+            <div class="screen-card wide">
+              <header class="screen-header">
+                <div>
+                  <p class="eyebrow">Final prep</p>
+                  <h2>Study Hall</h2>
+                  <p id="study-sub" class="muted"></p>
+                </div>
+                <button id="btn-study-back" class="btn btn-ghost btn-sm" type="button">
+                  Back to map
+                </button>
+              </header>
+
+              <div class="study-toolbar">
+                <div class="tabs" role="tablist" aria-label="Study Hall sections">
+                  <button
+                    id="tab-study-all"
+                    class="tab is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    All
+                  </button>
+                  <button
+                    id="tab-study-todo"
+                    class="tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Unmastered
+                  </button>
+                  <button
+                    id="tab-study-essay"
+                    class="tab"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Essays
+                  </button>
+                </div>
+                <span id="study-count" class="chip"></span>
+              </div>
+
+              <div id="study-list" class="journal-content study-list" role="tabpanel"></div>
+            </div>
+          </section>
+
+          <!-- Level complete ---------------------------------------------- -->
+          <section id="screen-complete" class="screen screen-complete hidden">
+            <div class="screen-card complete-card">
+              <p class="eyebrow" id="complete-kicker">District cleared</p>
+              <h2 id="complete-title">The Quad</h2>
+              <p id="complete-sub" class="muted"></p>
+              <div id="complete-stats" class="stat-grid"></div>
+              <div id="complete-final" class="final-panel hidden"></div>
+              <div class="complete-actions">
+                <button
+                  id="btn-complete-next"
+                  class="btn btn-primary"
+                  type="button"
+                >
+                  Next district
+                </button>
+                <button id="btn-complete-map" class="btn" type="button">
+                  World map
+                </button>
+                <button
+                  id="btn-complete-journal"
+                  class="btn btn-ghost"
+                  type="button"
+                >
+                  Review notes
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dialogue ---------------------------------------------------- -->
+          <div
+            id="dialogue"
+            class="dialogue hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="dialogue-speaker"
+          >
+            <div class="dialogue-portrait">
+              <canvas
+                id="dialogue-portrait"
+                width="48"
+                height="64"
+                aria-hidden="true"
+              ></canvas>
+            </div>
+            <div class="dialogue-body">
+              <p id="dialogue-speaker" class="dialogue-speaker">Professor Greg</p>
+              <p id="dialogue-text" class="dialogue-text"></p>
+              <button id="btn-dialogue-next" class="dialogue-next" type="button">
+                Next <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz terminal ------------------------------------------------ -->
+          <div
+            id="quiz"
+            class="quiz hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quiz-prompt"
+          >
+            <div class="quiz-card">
+              <header class="quiz-header">
+                <span id="quiz-topic" class="pill">Foundations</span>
+                <button
+                  id="btn-quiz-close"
+                  class="icon-btn"
+                  type="button"
+                  aria-label="Step away from the terminal"
+                >
+                  &times;
+                </button>
+              </header>
+              <p class="eyebrow" id="quiz-kicker">Study terminal</p>
+              <h2 id="quiz-prompt"></h2>
+              <div id="quiz-choices" class="quiz-choices"></div>
+              <div
+                id="quiz-feedback"
+                class="quiz-feedback hidden"
+                aria-live="polite"
+              ></div>
+              <footer class="quiz-footer">
+                <span id="quiz-hint" class="muted">Choose an answer.</span>
+                <button
+                  id="btn-quiz-continue"
+                  class="btn btn-primary hidden"
+                  type="button"
+                >
+                  Continue
+                </button>
+              </footer>
+            </div>
+          </div>
+
+          <!-- Floating messages -------------------------------------------- -->
+          <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+          <div id="level-banner" class="level-banner hidden">
+            <p id="level-banner-kicker" class="eyebrow">District 1</p>
+            <h2 id="level-banner-title">The Quad</h2>
+            <p id="level-banner-tip"></p>
+          </div>
+
+          <!-- Touch controls ----------------------------------------------- -->
+          <div id="touch-controls" class="touch-controls hidden">
+            <div class="touch-cluster">
+              <button
+                class="touch-btn"
+                type="button"
+                data-action="left"
+                aria-label="Move left"
+              >
+                &larr;
+              </button>
+              <button
+                class="touch-btn"
+                type="button"
+                data-action="right"
+                aria-label="Move right"
+              >
+                &rarr;
+              </button>
+            </div>
+            <div class="touch-cluster touch-right">
+              <button
+                class="touch-btn touch-interact"
+                type="button"
+                data-action="interact"
+                aria-label="Interact"
+              >
+                E
+              </button>
+              <button
+                class="touch-btn touch-jump"
+                type="button"
+                data-action="jump"
+                aria-label="Jump"
+              >
+                &uarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span>Design Culture Quest v0.2 study build</span>
+        <span class="footer-dot">&middot;</span>
+        <span>Study content should be verified against the course materials.</span>
+      </footer>
+    </main>
+
+    <noscript>
+      <p style="padding: 24px; color: #fff">
+        Design Culture Quest needs JavaScript enabled.
+      </p>
+    </noscript>
+    <script type="module" src="js/main.js?v=2"></script>
+  </body>
+</html>

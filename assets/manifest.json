@@ -1,0 +1,437 @@
+{
+  "resolution": {
+    "game": "512x288",
+    "tile": 16
+  },
+  "backgrounds": {
+    "bauhaus": "assets/backgrounds/bauhaus.png",
+    "campus": "assets/backgrounds/campus.png",
+    "exam": "assets/backgrounds/exam.png",
+    "postmodern": "assets/backgrounds/postmodern.png",
+    "title": "assets/backgrounds/title.png",
+    "workshop": "assets/backgrounds/workshop.png"
+  },
+  "thumbnails": {
+    "bauhaus": "assets/thumbnails/bauhaus.png",
+    "campus": "assets/thumbnails/campus.png",
+    "exam": "assets/thumbnails/exam.png",
+    "postmodern": "assets/thumbnails/postmodern.png",
+    "workshop": "assets/thumbnails/workshop.png"
+  },
+  "portraits": {
+    "npc-amber": "assets/portraits/npc-amber.png",
+    "npc-plum": "assets/portraits/npc-plum.png",
+    "npc-sage": "assets/portraits/npc-sage.png",
+    "npc-teal": "assets/portraits/npc-teal.png",
+    "player": "assets/portraits/player.png"
+  },
+  "ui": {
+    "heart": "assets/ui-heart.png",
+    "heart-empty": "assets/ui-heart-empty.png"
+  },
+  "sprites": {
+    "player": {
+      "file": "assets/sprites/player.png",
+      "w": 24,
+      "h": 32,
+      "frames": 17,
+      "meta": [
+        {
+          "name": "idle-0",
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.22,
+          "loop": true
+        },
+        {
+          "name": "idle-1",
+          "x": 24,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.22,
+          "loop": true
+        },
+        {
+          "name": "idle-2",
+          "x": 48,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.22,
+          "loop": true
+        },
+        {
+          "name": "idle-3",
+          "x": 72,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.22,
+          "loop": true
+        },
+        {
+          "name": "run-0",
+          "x": 96,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.09,
+          "loop": true
+        },
+        {
+          "name": "run-1",
+          "x": 120,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.09,
+          "loop": true
+        },
+        {
+          "name": "run-2",
+          "x": 144,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.09,
+          "loop": true
+        },
+        {
+          "name": "run-3",
+          "x": 168,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.09,
+          "loop": true
+        },
+        {
+          "name": "run-4",
+          "x": 192,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.09,
+          "loop": true
+        },
+        {
+          "name": "run-5",
+          "x": 216,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.09,
+          "loop": true
+        },
+        {
+          "name": "jump-0",
+          "x": 240,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.14,
+          "loop": false
+        },
+        {
+          "name": "jump-1",
+          "x": 264,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.14,
+          "loop": false
+        },
+        {
+          "name": "fall-0",
+          "x": 288,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.14,
+          "loop": false
+        },
+        {
+          "name": "fall-1",
+          "x": 312,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.14,
+          "loop": false
+        },
+        {
+          "name": "hurt-0",
+          "x": 336,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.24,
+          "loop": false
+        },
+        {
+          "name": "interact-0",
+          "x": 360,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.16,
+          "loop": false
+        },
+        {
+          "name": "interact-1",
+          "x": 384,
+          "y": 0,
+          "w": 24,
+          "h": 32,
+          "duration": 0.16,
+          "loop": false
+        }
+      ]
+    },
+    "npc-teal": {
+      "file": "assets/sprites/npc-teal.png",
+      "w": 24,
+      "h": 32,
+      "frames": 4
+    },
+    "npc-amber": {
+      "file": "assets/sprites/npc-amber.png",
+      "w": 24,
+      "h": 32,
+      "frames": 4
+    },
+    "npc-sage": {
+      "file": "assets/sprites/npc-sage.png",
+      "w": 24,
+      "h": 32,
+      "frames": 4
+    },
+    "npc-plum": {
+      "file": "assets/sprites/npc-plum.png",
+      "w": 24,
+      "h": 32,
+      "frames": 4
+    },
+    "enemy-ink": {
+      "file": "assets/sprites/enemy-ink.png",
+      "w": 16,
+      "h": 16,
+      "frames": 4
+    },
+    "enemy-rust": {
+      "file": "assets/sprites/enemy-rust.png",
+      "w": 16,
+      "h": 16,
+      "frames": 4
+    },
+    "note-campus": {
+      "file": "assets/sprites/note-campus.png",
+      "w": 12,
+      "h": 12,
+      "frames": 1
+    },
+    "terminal-campus": {
+      "file": "assets/sprites/terminal-campus.png",
+      "w": 16,
+      "h": 24,
+      "frames": 6
+    },
+    "terminal-campus-done": {
+      "file": "assets/sprites/terminal-campus-done.png",
+      "w": 16,
+      "h": 24,
+      "frames": 1
+    },
+    "note-workshop": {
+      "file": "assets/sprites/note-workshop.png",
+      "w": 12,
+      "h": 12,
+      "frames": 1
+    },
+    "terminal-workshop": {
+      "file": "assets/sprites/terminal-workshop.png",
+      "w": 16,
+      "h": 24,
+      "frames": 6
+    },
+    "terminal-workshop-done": {
+      "file": "assets/sprites/terminal-workshop-done.png",
+      "w": 16,
+      "h": 24,
+      "frames": 1
+    },
+    "note-bauhaus": {
+      "file": "assets/sprites/note-bauhaus.png",
+      "w": 12,
+      "h": 12,
+      "frames": 1
+    },
+    "terminal-bauhaus": {
+      "file": "assets/sprites/terminal-bauhaus.png",
+      "w": 16,
+      "h": 24,
+      "frames": 6
+    },
+    "terminal-bauhaus-done": {
+      "file": "assets/sprites/terminal-bauhaus-done.png",
+      "w": 16,
+      "h": 24,
+      "frames": 1
+    },
+    "note-postmodern": {
+      "file": "assets/sprites/note-postmodern.png",
+      "w": 12,
+      "h": 12,
+      "frames": 1
+    },
+    "terminal-postmodern": {
+      "file": "assets/sprites/terminal-postmodern.png",
+      "w": 16,
+      "h": 24,
+      "frames": 6
+    },
+    "terminal-postmodern-done": {
+      "file": "assets/sprites/terminal-postmodern-done.png",
+      "w": 16,
+      "h": 24,
+      "frames": 1
+    },
+    "note-exam": {
+      "file": "assets/sprites/note-exam.png",
+      "w": 12,
+      "h": 12,
+      "frames": 1
+    },
+    "terminal-exam": {
+      "file": "assets/sprites/terminal-exam.png",
+      "w": 16,
+      "h": 24,
+      "frames": 6
+    },
+    "terminal-exam-done": {
+      "file": "assets/sprites/terminal-exam-done.png",
+      "w": 16,
+      "h": 24,
+      "frames": 1
+    },
+    "note": {
+      "file": "assets/sprites/note.png",
+      "w": 12,
+      "h": 12,
+      "frames": 1
+    },
+    "terminal": {
+      "file": "assets/sprites/terminal.png",
+      "w": 16,
+      "h": 24,
+      "frames": 6
+    },
+    "door-campus": {
+      "file": "assets/sprites/door-campus.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-campus-locked": {
+      "file": "assets/sprites/door-campus-locked.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-workshop": {
+      "file": "assets/sprites/door-workshop.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-workshop-locked": {
+      "file": "assets/sprites/door-workshop-locked.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-bauhaus": {
+      "file": "assets/sprites/door-bauhaus.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-bauhaus-locked": {
+      "file": "assets/sprites/door-bauhaus-locked.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-postmodern": {
+      "file": "assets/sprites/door-postmodern.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-postmodern-locked": {
+      "file": "assets/sprites/door-postmodern-locked.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-exam": {
+      "file": "assets/sprites/door-exam.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "door-exam-locked": {
+      "file": "assets/sprites/door-exam-locked.png",
+      "w": 20,
+      "h": 38,
+      "frames": 1
+    },
+    "check": {
+      "file": "assets/sprites/check.png",
+      "w": 8,
+      "h": 10,
+      "frames": 1
+    },
+    "exclaim": {
+      "file": "assets/sprites/exclaim.png",
+      "w": 8,
+      "h": 10,
+      "frames": 1
+    },
+    "portrait-player": {
+      "file": "assets/portraits/player.png",
+      "w": 48,
+      "h": 64
+    },
+    "portrait-npc-teal": {
+      "file": "assets/portraits/npc-teal.png",
+      "w": 48,
+      "h": 64
+    },
+    "portrait-npc-amber": {
+      "file": "assets/portraits/npc-amber.png",
+      "w": 48,
+      "h": 64
+    },
+    "portrait-npc-sage": {
+      "file": "assets/portraits/npc-sage.png",
+      "w": 48,
+      "h": 64
+    },
+    "portrait-npc-plum": {
+      "file": "assets/portraits/npc-plum.png",
+      "w": 48,
+      "h": 64
+    }
+  },
+  "favicon": "assets/favicon.png",
+  "fonts": {
+    "pressStart2P": "assets/fonts/PressStart2P-Regular.ttf",
+    "silkscreen": "assets/fonts/Silkscreen-Regular.ttf",
+    "silkscreenBold": "assets/fonts/Silkscreen-Bold.ttf"
+  },
+  "map": "assets/map/world-map.png"
+}
